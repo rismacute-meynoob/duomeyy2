@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Future App - Festika Jatim</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            /* DIUBAH: Latar belakang gradien yang halus */
+            background: linear-gradient(to bottom right, #ffffff, #f7f9fc, #f1f5f9);
+        }
+        .path-card {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .path-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+        }
+        /* Custom Styling for Path Visualizer */
+        .timeline-step {
+            position: relative;
+            padding-left: 1.5rem; /* Equivalent to pl-6 */
+        }
+        .timeline-line {
+            position: absolute;
+            left: 0.375rem; /* Half of w-4 border */
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background-color: #fca5a5; /* Pink-300 */
+        }
+        .timeline-dot {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 1rem; /* Equivalent to w-4 */
+            height: 1rem; /* Equivalent to h-4 */
+            border-radius: 9999px;
+            background-color: #fff;
+            border: 4px solid #ec4899; /* Pink-600 */
+            z-index: 10;
+        }
+        /* Utility colors for readability */
+        .bg-red-light { background-color: #fee2e2; }
+        .bg-blue-light { background-color: #dbeafe; }
+        .bg-green-light { background-color: #d1fae5; }
+        .bg-yellow-light { background-color: #fef3c7; }
+        .bg-purple-light { background-color: #ede9fe; }
+        .bg-teal-light { background-color: #ccfbf1; }
+        /* BARU: Warna-warna baru untuk variasi */
+        .bg-orange-light { background-color: #ffedd5; }
+        .bg-sky-light { background-color: #e0f2fe; }
+        .bg-pink-light { background-color: #fce7f3; }
+        .bg-gray-light { background-color: #f3f4f6; }
+
+
+        /* Animation for sparkle on the new button */
+        @keyframes sparkle {
+            0%, 100% { color: #facc15; transform: scale(1); }
+            50% { color: #f97316; transform: scale(1.1); }
+        }
+        .sparkle {
+            animation: sparkle 1.5s infinite;
+        }
+
+        /* Loading Spinner */
+        .spinner {
+            border: 4px solid rgba(0, 0, 0, 0.1);
+            border-left-color: #ec4899;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* BARU: Animasi hover untuk tombol utama */
+        #calculator-button {
+            transition: all 0.3s ease;
+        }
+        #calculator-button:hover:not(:disabled) {
+            transform: scale(1.02);
+            box-shadow: 0 8px 25px rgba(236, 72, 153, 0.4);
+        }
+
+        /* BARU: Memberi warna pada nomor di <ol> */
+        ol li::marker {
+            color: #ec4899; /* Pink-600 */
+            font-weight: 600;
+        }
+
+        /* BARU: Span untuk nomor di kalkulator */
+        .calc-number {
+            color: #ec4899; /* Pink-600 */
+            font-weight: 600;
+            margin-right: 0.25rem;
+        }
+
+        /* BARU: Style untuk header modal yang "lucu/menarik" */
+        .modal-header-fancy {
+            background: linear-gradient(135deg, #fdf2f8, #fce7f3);
+            border-bottom: 2px solid #fbcfe8;
+            padding: 1rem 1.5rem;
+            border-top-left-radius: 0.75rem; /* 12px */
+            border-top-right-radius: 0.75rem; /* 12px */
+        }
+        
+        /* BARU: Mengubah style modal content */
+        #modal-content {
+            padding: 0; /* Padding akan di-handle oleh inner divs */
+            overflow: hidden; /* Untuk menjaga border-radius */
+        }
+
+        #modal-body {
+            padding: 1.5rem; /* 24px */
+        }
+
+        #modal-footer {
+            background-color: #f9fafb; /* gray-50 */
+            padding: 1rem 1.5rem;
+            border-top: 1px solid #e5e7eb; /* gray-200 */
+        }
+
+        /* DIUBAH: Menyiapkan transisi untuk border color */
+        #profession-details {
+            transition: border-color 0.3s ease;
+        }
+    </style>
+</head>
+<body class="min-h-screen p-4 sm:p-8">
+
+    <div id="app-container" class="max-w-4xl mx-auto bg-white p-6 sm:p-10 rounded-2xl shadow-2xl">
+
+        <header class="text-center mb-8">
+            <h1 class="text-4xl font-extrabold text-gray-900 mb-2">Next Steps for Future🎯</h1>
+            <p class="text-lg text-gray-600 mb-4">"Jangan hanya bermimpi tentang sukses. Temukan profesi yang kamu cintai, buat peta jalannya, dan bekerja keraslah untuk mewujudkannya."</p>
+            <span class="inline-block px-4 py-1.5 text-sm font-bold bg-pink-600 text-white rounded-full tracking-wider shadow-lg">
+                Peraturan menteri nomor 345/M/2022
+            </span>
+            <p class="text-lg text-gray-600 mb-4">kemendikbud ristek</p>
+
+        <section class="mb-8">
+            <h2 class="text-2xl font-semibold text-gray-800 mb-4">Input Data Akademik & Pilih Profesi</h2>
+            
+            <div class="space-y-4">
+                
+                <div>
+                    <label for="overall-average" class="block text-sm font-medium text-gray-700">Nilai Rata-rata Rapor (Umum, Skala 0-100):</label>
+                    <input type="number" id="overall-average" min="0" max="100" placeholder="Contoh: 85.0"
+                           class="mt-1 block w-full pl-3 pr-10 py-3 text-base border-gray-300 focus:outline-none focus:ring-pink-500 focus:border-pink-500 sm:text-lg rounded-lg shadow-sm">
+                </div>
+                
+                <label for="profession-path" class="block text-sm font-medium text-gray-700">Pilih dari daftar Profesi:</label>
+                <select id="profession-path" 
+                        class="mt-1 block w-full pl-3 pr-10 py-3 text-base border-gray-300 focus:outline-none focus:ring-pink-500 focus:border-pink-500 sm:text-lg rounded-lg shadow-sm" disabled>
+                    <option value="none" disabled selected>-- Masukkan Nilai Rata-rata Dahulu --</option>
+                    </select>
+
+                <button id="calculator-button" 
+                    class="mt-4 w-full p-4 bg-pink-600 text-white font-bold rounded-xl shadow-lg hover:bg-pink-700 transition duration-150 ease-in-out flex items-center justify-center text-lg hidden" disabled>
+                    Hitung Indeks Potensi Akademik Saya! <span class="ml-3 sparkle">✨</span>
+                </button>
+            </div>
+        </section>
+
+        <div id="profession-details" class="mt-8 p-6 bg-gray-50 rounded-xl border-t-4 border-pink-500 hidden">
+            </div>
+
+        <div id="last-score-display" class="mt-4 p-4 bg-purple-light text-purple-800 rounded-lg border border-purple-300 hidden">
+            <div class="flex items-center">
+                <div id="score-spinner" class="spinner mr-3 hidden"></div>
+                <div>
+                    <p class="font-semibold">Skor Terakhir Anda untuk Profesi ini:</p>
+                    <p id="last-score-text" class="text-xl font-bold"></p>
+                </div>
+            </div>
+        </div>
+
+        <section class="mt-12 pt-8 border-t-2 border-gray-200">
+            <h2 class="text-3xl font-extrabold text-gray-900 mb-6 flex items-center">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-8 h-8 text-pink-600 mr-3">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.015 60.015 0 0 1 12.6-3.83 60.003 60.003 0 0 0-12.6 3.83zm12.6-3.83a60.003 60.003 0 0 1 6.556-2.18l-1.642 1.642-1.643-1.642zM18 18V8.75m0 0a.75.75 0 0 0-.75-.75h-2.5a.75.75 0 0 0-.75.75v9.25m3.75 0a.75.75 0 0 0 .75-.75V8.75m0 9.25h-4.5m-4.5 0a.75.75 0 0 1-.75-.75V8.75m0 9.25h-4.5m4.5 0a.75.75 0 0 0 .75.75V8.75m0 9.25a.75.75 0 0 1-.75-.75V8.75m0 9.25h-4.5m4.5 0a.75.75 0 0 0 .75.75V8.75m0 9.25a.75.75 0 0 1-.75-.75V8.75m0 9.25h-4.5" />
+                </svg>
+                Rekomendasi Kampus Negeri (PTN) Sesuai Profesi
+            </h2>
+            <p class="text-gray-600 mb-6">Berikut adalah beberapa PTN terbaik di Indonesia yang memiliki program studi relevan dengan profesi yang Anda pilih. Gunakan ini sebagai bahan pertimbangan!</p>
+
+            <div id="campus-recommendation-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <p id="campus-default-message" class="text-gray-500 col-span-1 md:col-span-2">Pilih profesi di atas untuk melihat rekomendasi kampus yang sesuai.</p>
+            </div>
+
+            <div class="mt-8 p-4 bg-pink-50 rounded-lg border border-pink-300">
+                <p class="font-semibold text-pink-700">💡 Tips Seleksi:</p>
+                <ul class="list-disc list-inside text-sm text-gray-700 ml-4 mt-2 space-y-1">
+                    <li>Fokus pada Akreditasi: Pastikan program studi yang Anda incar di PTN manapun memiliki akreditasi minimal A/Unggul.</li>
+                    <li>Lihat Prodi, Bukan Hanya Kampus: Pilihlah program studi yang benar-benar sesuai dengan potensi dan profesi impian Anda, seperti yang telah Anda hitung di atas.</li>
+                </ul>
+            </div>
+        </section>
+
+    </div>
+
+    <div id="detail-modal" class="fixed inset-0 bg-gray-900 bg-opacity-75 hidden z-50 overflow-y-auto">
+        <div class="flex items-start justify-center min-h-screen p-4" >
+            <div id="modal-content" class="bg-white rounded-xl shadow-2xl w-full max-w-2xl m-auto mt-10 sm:mt-20 transform transition-all duration-300">
+                
+                <div id="modal-header" class="modal-header-fancy">
+                    </div>
+
+                <div id="modal-body">
+                    </div>
+                
+                <div id="modal-footer" class="mt-0 flex justify-between items-center">
+                    <button id="modal-action-button" class="px-6 py-3 bg-pink-600 text-white font-bold rounded-lg hover:bg-pink-700 transition shadow-lg">
+                        Hitung Skor
+                    </button>
+                    <button id="modal-close-button" class="px-6 py-2 bg-gray-300 text-gray-800 font-semibold rounded-lg hover:bg-gray-400 transition">
+                        Tutup
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, doc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { setLogLevel } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // setLogLevel('Debug'); // Uncomment for Firestore debugging
+
+        // Global variables provided by the environment
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        const firebaseConfig = JSON.parse(typeof __firebase_config !== 'undefined' ? __firebase_config : '{}');
+        const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+
+        let app;
+        let db;
+        let auth;
+        let userId = null;
+        let isAuthReady = false;
+        let averageOverallGrade = null; 
+        let calculationInputs = {}; // To store inputs for saving
+
+        // --- DATABASE PROFESI (DIPERBANYAK) ---
+        // Total 47 Profesi
+        // DIUBAH: pathClass sekarang berisi kelas border Tailwind (misal: 'border-blue-500')
+        const professionDatabase = {
+            // --- KELOMPOK SAINS & TEKNOLOGI (1-15) ---
+            'Insinyur Perangkat Lunak': {
+                title: 'Insinyur Perangkat Lunak',
+                description: 'Mendesain, mengembangkan, dan menguji sistem perangkat lunak untuk aplikasi dan sistem operasi.',
+                studies: ['Teknik Informatika', 'Ilmu Komputer', 'Rekayasa Perangkat Lunak', 'Sistem Informasi'],
+                subjects: ['Matematika Lanjut', 'Informatika', 'Fisika Dasar', 'Bahasa Inggris'],
+                skills: ['Pemrograman (Python/JS/Java)', 'Pemecahan Masalah Logika', 'Desain Algoritma', 'Kolaborasi Tim'],
+                activities: ['Klub Coding', 'Lomba Robotika', 'Membuat Proyek Aplikasi', 'Kontribusi Open Source'],
+                pathClass: 'border-blue-500',
+                weights: { 'Matematika Lanjut': 40, 'Informatika': 40, 'Fisika Dasar': 10, 'Bahasa Inggris': 10 },
+                recommendations: [
+                    { name: 'Institut Teknologi Bandung (ITB)', location: 'Bandung, Jawa Barat', note: 'Sekolah Teknik Elektro dan Informatika (STEI) adalah kiblat IT di Indonesia.', color: 'blue' },
+                    { name: 'Universitas Indonesia (UI)', location: 'Depok, Jawa Barat', note: 'Fakultas Ilmu Komputer (Fasilkom) sangat dihormati dan risetnya kuat.', color: 'green' },
+                    { name: 'Institut Teknologi Sepuluh Nopember (ITS)', location: 'Surabaya, Jawa Timur', note: 'Kuat di bidang Informatika, Sistem Informasi, dan relevan dengan industri Jatim.', color: 'purple' },
+                    { name: 'Universitas Gadjah Mada (UGM)', location: 'Yogyakarta, DIY', note: 'Ilmu Komputer UGM memiliki reputasi yang sangat baik.', color: 'yellow' }
+                ]
+            },
+            'Ahli Data (Data Scientist)': {
+                title: 'Ahli Data (Data Scientist)',
+                description: 'Menganalisis data besar untuk menemukan pola, wawasan, dan membuat model prediktif untuk pengambilan keputusan.',
+                studies: ['Matematika', 'Statistika', 'Ilmu Komputer', 'Teknik Industri'],
+                subjects: ['Matematika Lanjut', 'Informatika', 'Bahasa Inggris', 'Ekonomi'],
+                skills: ['Pemrograman (Python/R)', 'Statistik', 'Visualisasi Data', 'Komunikasi Hasil'],
+                activities: ['Proyek Data Science', 'Mengikuti Kaggle', 'Kursus Online Statistik', 'Klub Matematika'],
+                pathClass: 'border-purple-500',
+                weights: { 'Matematika Lanjut': 40, 'Informatika': 30, 'Bahasa Inggris': 20, 'Ekonomi': 10 },
+                recommendations: [
+                    { name: 'Institut Teknologi Bandung (ITB)', location: 'Bandung, Jawa Barat', note: 'Memiliki program studi Matematika, dan Informatika (STEI) terkemuka.', color: 'blue' },
+                    { name: 'Institut Teknologi Sepuluh Nopember (ITS)', location: 'Surabaya, Jawa Timur', note: 'Departemen Statistika dan Informatika sangat kuat dan relevan industri.', color: 'purple' },
+                    { name: 'Universitas Gadjah Mada (UGM)', location: 'Yogyakarta, DIY', note: 'Program studi Statistika dan Ilmu Komputer memiliki reputasi sangat baik.', color: 'yellow' },
+                    { name: 'Institut Pertanian Bogor (IPB)', location: 'Bogor, Jawa Barat', note: 'Statistika IPB adalah salah satu yang terbaik, terutama untuk data sains agrikultur.', color: 'teal' }
+                ]
+            },
+            'Arsitek': {
+                title: 'Arsitek',
+                description: 'Mendesain bangunan dan ruang publik, menggabungkan aspek fungsional, estetika, dan keberlanjutan.',
+                studies: ['Arsitektur', 'Desain Interior', 'Perencanaan Wilayah & Kota'],
+                subjects: ['Seni Budaya', 'Matematika Lanjut', 'Fisika Dasar', 'Sejarah'],
+                skills: ['Sketsa & Desain', 'Software CAD/BIM (Revit)', 'Pemahaman Struktur', 'Kreativitas Spasial'],
+                activities: ['Ekskul Seni Rupa', 'Lomba Desain', 'Membuat Maket', 'Mengunjungi Bangunan Bersejarah'],
+                pathClass: 'border-orange-500',
+                weights: { 'Seni Budaya': 40, 'Matematika Lanjut': 30, 'Fisika Dasar': 20, 'Sejarah': 10 },
+                recommendations: [
+                    { name: 'Institut Teknologi Bandung (ITB)', location: 'Bandung, Jawa Barat', note: 'Sekolah Arsitektur, Perencanaan, dan Pengembangan Kebijakan (SAPPK) adalah acuan.', color: 'blue' },
+                    { name: 'Universitas Indonesia (UI)', location: 'Depok, Jawa Barat', note: 'Departemen Arsitektur di Fakultas Teknik UI sangat bergengsi.', color: 'green' },
+                    { name: 'Universitas Gadjah Mada (UGM)', location: 'Yogyakarta, DIY', note: 'Departemen Teknik Arsitektur dan Perencanaan sangat kuat.', color: 'yellow' },
+                    { name: 'Institut Teknologi Sepuluh Nopember (ITS)', location: 'Surabaya, Jawa Timur', note: 'Departemen Arsitektur ITS kuat dengan fokus pada arsitektur tropis dan digital.', color: 'purple' }
+                ]
+            },
+            'Penyuluh Pertanian Modern': {
+                title: 'Penyuluh Pertanian Modern',
+                description: 'Memberikan bimbingan kepada petani tentang teknologi pertanian terkini, efisiensi, dan keberlanjutan.',
+                studies: ['Agroteknologi', 'Ilmu Tanah', 'Teknologi Pertanian', 'Agronomi'],
+                subjects: ['Biologi Lanjut', 'Kimia Lanjut', 'Ekonomi', 'Matematika Lanjut'],
+                skills: ['Analisis Tanah', 'Teknologi IoT Pertanian', 'Komunikasi', 'Kewirausahaan Agro'],
+                activities: ['Proyek Kebun Sekolah', 'Klub Sains/Biologi', 'Magang di Perusahaan Agrikultur', 'Kursus Hidroponik'],
+                pathClass: 'border-lime-600',
+                weights: { 'Biologi Lanjut': 40, 'Kimia Lanjut': 30, 'Ekonomi': 20, 'Matematika Lanjut': 10 },
+                recommendations: [
+                    { name: 'Institut Pertanian Bogor (IPB)', location: 'Bogor, Jawa Barat', note: 'Pusat pendidikan pertanian terbaik di Indonesia dengan fokus riset yang kuat.', color: 'teal' },
+                    { name: 'Universitas Gadjah Mada (UGM)', location: 'Yogyakarta, DIY', note: 'Fakultas Pertanian dan Teknologi Pertanian UGM sangat bergengsi.', color: 'yellow' },
+                    { name: 'Universitas Brawijaya (UB)', location: 'Malang, Jawa Timur', note: 'Fakultas Pertanian UB adalah salah satu yang terbesar dan terkemuka.', color: 'blue' }
+                ]
+            },
+            'Geologis/Ahli Lingkungan': {
+                title: 'Geologis/Ahli Lingkungan',
+                description: 'Mempelajari struktur bumi, sumber daya alam, dan mengelola dampak aktivitas manusia terhadap lingkungan (konservasi).',
+                studies: ['Teknik Geologi', 'Ilmu Lingkungan', 'Oseanografi', 'Geofisika'],
+                subjects: ['Fisika Dasar', 'Kimia Lanjut', 'Biologi Lanjut', 'Matematika Lanjut'],
+                skills: ['Kerja Lapangan', 'Analisis GIS', 'Pemetaan', 'Kesadaran Lingkungan'],
+                activities: ['Klub Pecinta Alam (MAPALA)', 'Proyek Daur Ulang', 'Relawan Konservasi', 'Olimpiade Sains Bumi'],
+                pathClass: 'border-green-700',
+                weights: { 'Fisika Dasar': 35, 'Kimia Lanjut': 30, 'Biologi Lanjut': 25, 'Matematika Lanjut': 10 },
+                recommendations: [
+                    { name: 'Institut Teknologi Bandung (ITB)', location: 'Bandung, Jawa Barat', note: 'Fakultas Ilmu dan Teknologi Kebumian (FITB) adalah acuan nasional.', color: 'blue' },
+                    { name: 'Universitas Gadjah Mada (UGM)', location: 'Yogyakarta, DIY', note: 'Fakultas Teknik Geologi dan Ilmu Lingkungan UGM sangat kuat.', color: 'yellow' },
+                    { name: 'Institut Pertanian Bogor (IPB)', location: 'Bogor, Jawa Barat', note: 'Sangat unggul dalam studi Ilmu Lingkungan dan Konservasi.', color: 'teal' },
